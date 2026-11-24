@@ -35,11 +35,13 @@
 			<Add option="-fexceptions" />
 		</Compiler>
 		<Unit filename="include/Car.h" />
+		<Unit filename="include/ParkManager.h" />
 		<Unit filename="include/ParkSpace.h" />
 		<Unit filename="include/Van.h" />
 		<Unit filename="include/Vehicle.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="src/Car.cpp" />
+		<Unit filename="src/ParkManager.cpp" />
 		<Unit filename="src/ParkSpace.cpp" />
 		<Unit filename="src/Van.cpp" />
 		<Unit filename="src/Vehicle.cpp" />
