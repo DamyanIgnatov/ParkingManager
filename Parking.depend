@@ -1,0 +1,39 @@
+# depslib dependency file v1.0
+1794939850 source:e:\tu\pe\parking\main.cpp
+	<iostream>
+
+1795481147 source:e:\tu\pe\parking\src\parkspace.cpp
+	"ParkSpace.h"
+
+1795481133 e:\tu\pe\parking\include\parkspace.h
+	<iostream>
+
+1795483245 source:e:\tu\pe\parking\src\vehicle.cpp
+	"Vehicle.h"
+
+1795483225 e:\tu\pe\parking\include\vehicle.h
+	<string>
+	<regex>
+	"ParkSpace.h"
+
+1795477710 source:e:\tu\pe\parking\src\car.cpp
+	"Car.h"
+
+1795477697 e:\tu\pe\parking\include\car.h
+	<Vehicle.h>
+
+1795477754 source:e:\tu\pe\parking\src\van.cpp
+	"Van.h"
+
+1795477723 e:\tu\pe\parking\include\van.h
+	"Vehicle.h"
+
+1795482917 source:e:\tu\pe\parking\src\parkmanager.cpp
+	"ParkManager.h"
+
+1795482940 e:\tu\pe\parking\include\parkmanager.h
+	<memory>
+	<vector>
+	"ParkSpace.h"
+	"Vehicle.h"
+
