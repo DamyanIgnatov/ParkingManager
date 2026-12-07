@@ -7,70 +7,60 @@ bool isValidRegistration(const std::string& regNumber)
 
     return std::regex_match(regNumber,pattern);
 }
-
 bool isValidTimestamp(int day, int month, int hour, int minute, int year)
 {
-    bool flag = 1;
-    if(year < 1) flag = 0;
+    if (year < 1 || month < 1 || month > 12) return false;
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return false;
 
-    if(month < 1 || month > 12) flag = 0;
+    int daysInMonth[] = {31,28,31,30,31,30,31,31,30,31,30,31};
+    bool leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    int maxDay = daysInMonth[month - 1];
+    if (month == 2 && leap) maxDay = 29;
 
-    if(month == 1 || month == 3 ||month == 5 ||month == 7 ||month == 8 ||month == 10 ||month == 12)
-    {
-        if(day < 1 || day > 31) flag = 0;
-    }
-    else if(month == 4 || month == 6 || month == 9 || month == 11)
-    {
-        if(day < 1 || day > 30) flag = 0;
-    }
-
-    if(hour < 0 || hour > 23) flag = 0;
-    if(minute < 0 || minute > 59) flag = 0;
-
-    return flag;
+    return day >= 1 && day <= maxDay;
 }
+std::ostream& operator<<(std::ostream& os, const Vehicle& v)
+{
+    ParkSpace space = v.getTakenSpace();
+    os << "========== PARKING RECEIPT ==========\n";
+    os << "Registration number: " << v.getRegNumber() << std::endl;
+    os << "Space: " << space.getZone() << space.getNumber() << std::endl;
+    os << "Entered: " << v.getEnterDay() << "." << v.getEnterMonth() << "." << v.getEnterYear() << " " << v.getEnterHour() << ":" << v.getEnterMinute() << std::endl;
+    os << "Time occuppied: " << v.getMinutesOccuppied() / 60 << "hours, " << v.getMinutesOccuppied() % 60 <<"minutes" << std::endl;
+    os << "Fee per hour: " << v.getHourlyPrice() << std::endl;
+    os << "Fee paid: " << v.getParkingFee() << std::endl;
+    os << "=====================================" << std::endl;
+    return os;
+}
+
+
 
 //Constructors
 Vehicle::Vehicle() :
     regNumber(""),
-    enterHour(0),
-    enterMinute(0),
-    enterDay(0),
-    enterMonth(0),
+    enterHour(-1),
+    enterMinute(-1),
+    enterDay(-1),
+    enterMonth(-1),
+    enterYear(-1),
     minutesOccuppied(0),
     takenSpace()
 {}
 
-Vehicle::Vehicle(std::string newRegNum, int newHour, int newMin, int newDay, int newMon, int newYear, int newOccuppied, ParkSpace newSpace)
+Vehicle::Vehicle(std::string newRegNum) : enterHour(-1), enterMinute(-1), enterDay(-1), enterMonth(-1), enterYear(-1),minutesOccuppied(0), takenSpace()
 {
     if(isValidRegistration(newRegNum)) regNumber = newRegNum;
     else regNumber = "";
-
-    if(isValidTimestamp(newDay,newMon,newHour,newMin, newYear))
-    {
-        enterYear = newYear;
-        enterMonth = newMon;
-        enterDay = newDay;
-        enterMinute = newMin;
-        enterHour = newHour;
-    }
-    else
-    {
-        enterMonth = 0;
-        enterDay = 0;
-        enterHour = 0;
-        enterMinute = 0;
-    }
-
-    if(newOccuppied >= 0) minutesOccuppied = newOccuppied;
-
-    takenSpace = newSpace;
 }
 
 //getters
 std::string Vehicle::getRegNumber() const
 {
     return regNumber;
+}
+bool Vehicle::getIsElectric() const
+{
+    return isElectric;
 }
 int Vehicle::getEnterHour() const
 {
@@ -111,10 +101,12 @@ bool Vehicle::setRegNumber(std::string newRegNum)
     }
     return false;
 }
+
 bool Vehicle::setEnterDate(int newHour, int newMin, int newDay, int newMon, int newYear)
 {
     if(isValidTimestamp(newDay,newMon, newHour, newMin, newYear))
     {
+        enterYear = newYear;
         enterDay = newDay;
         enterMonth = newMon;
         enterHour = newHour;

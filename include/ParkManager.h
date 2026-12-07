@@ -1,6 +1,8 @@
 #ifndef PARKMANAGER_H
 #define PARKMANAGER_H
 
+#include <iostream>
+#include <fstream>
 #include <memory>
 #include <vector>
 
@@ -10,27 +12,29 @@
 class ParkManager
 {
     public:
-        ParkManager();
-        ParkManager(int newZoneCount, int newSpacesPerZone);
-
-        bool isEmpty() const;
-        bool isFull() const;
-        bool isFree(const ParkSpace& space) const;
-
-        int getFreeCount() const;
-        int getOccupiedCount() const;
-        int getZoneCount() const;
-        int getSpacesPerZone() const;
-        int getParkingSize() const;
-
-        Vehicle* findVehicle(const std::string& regNumber) const;
-        void printOccupancy();
+        ParkManager();//default constructor
+        ParkManager(int newZoneCount, int newSpacesPerZone);//parameter constructor
 
 
-        bool registerVehicle(std::unique_ptr<Vehicle> newVehicle,
-            int enterHour,int enterMinute, int enterDay, int enterMonth, int enterYear);
-        std::unique_ptr<Vehicle> leaveSpace(const std::string& plate,
-            int exitHour,int exitMinute, int exitDay, int exitMonth, int exitYear);
+        int getFreeCount() const;//get count of all free spaces
+        int getOccupiedCount() const;//get count of all taken spaces
+        int getZoneCount() const;//get count of all zones
+        int getSpacesPerZone() const;//get count of all spaces for each zone
+        int getParkingSize() const;//size = zones * spaces per zone
+        double getDailyRevenue() const;//get daily revenue
+
+        void saveRevenueToFile(int day, int month, int year);//save daily revenue to file and reset to 0
+
+        bool isEmpty() const;//check if parking is empty
+        bool isFull() const;//check if parking is full
+        bool isFree(const ParkSpace& space) const;//check if given space is free
+
+        Vehicle* findVehicle(const std::string& regNumber) const;//find a vehicle in the parking
+        void printOccupancy() const;//print which spaces are taken
+
+
+        bool registerVehicle(std::unique_ptr<Vehicle> newVehicle, int enterHour,int enterMinute, int enterDay, int enterMonth, int enterYear);//add new car to parking
+        std::unique_ptr<Vehicle> leaveSpace(const std::string& plate, int exitHour,int exitMinute, int exitDay, int exitMonth, int exitYear);//remove a car from parking, calculate fee, save to file
 
     private:
         int zoneCount;//amount of possible zones (max = 26)

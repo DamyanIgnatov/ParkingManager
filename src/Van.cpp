@@ -8,11 +8,10 @@ static bool isHeavyDuty(double loadLimit, double cargoCapacity)
 }
 
 //constructors
-Van::Van() : isElectric(0), cargoCapacity(0.0), loadLimit(0.0), Vehicle()
+Van::Van() : Vehicle(), isElectric(0), loadLimit(0.0), cargoCapacity(0.0)
 {}
 
-Van::Van(bool newIsElectric, double newLoadLimit, double newCargoCapacity, std::string newRegNum, int newHour, int newMin, int newDay, int newMon, int newYear, int newOccuppied, ParkSpace newSpace)
-    :Vehicle(newRegNum, newHour, newMin, newDay, newMon, newYear, newOccuppied, newSpace)
+Van::Van(bool newIsElectric, double newLoadLimit, double newCargoCapacity, std::string newRegNum):Vehicle(newRegNum)
 {
     isElectric = newIsElectric;
     if(newLoadLimit > 0.0) loadLimit = newLoadLimit;
@@ -22,27 +21,26 @@ Van::Van(bool newIsElectric, double newLoadLimit, double newCargoCapacity, std::
 }
 
 const double Van::hourlyPrice = 3.5;
-double Van::getParkingFee()
+double Van::getHourlyPrice() const
 {
     /*
         Price chart:
-        Standart non-electric: 3.50
-        Standart electric: 3.00
-        Standart non-electric heavy duty: 5.00
-        Standart electric heavy duty: 4.50
+        Standart light: 3.50
+        Electric light: 3.00
+        Standart heavy duty: 5.00
+        Electric heavy duty: 4.50
     */
 
     double updatedFee = hourlyPrice;
     if(isElectric) updatedFee -= 0.5;
     if(isHeavyDuty(loadLimit,cargoCapacity)) updatedFee += 1.5;
-
-    return (getMinutesOccuppied() / 60.0) * updatedFee;
+    return updatedFee;
 }
-
-bool Van::getIsElectric() const
+double Van::getParkingFee() const
 {
-    return isElectric;
+    return (getMinutesOccuppied() / 60.0) * getHourlyPrice();
 }
+
 double Van::getLoadLimit() const
 {
     return loadLimit;
@@ -52,18 +50,22 @@ double Van::getCargoCapacity() const
     return cargoCapacity;
 }
 
-bool Van::setIsElectric(bool newIsElectric)
-{
-    isElectric = newIsElectric;
-    return true;
-}
+
 bool Van::setCargoCapacity(double newCargoCapacity)
 {
-    if(newCargoCapacity > 0.0) cargoCapacity = newCargoCapacity;
-    return true;
+    if(newCargoCapacity > 0.0)
+    {
+        cargoCapacity = newCargoCapacity;
+        return true;
+    }
+    return false;
 }
 bool Van::setLoadLimit(double newLoadLimit)
 {
-    if(newLoadLimit > 0.0) loadLimit = newLoadLimit;
-    return true;
+    if(newLoadLimit > 0.0)
+    {
+        loadLimit = newLoadLimit;
+        return true;
+    }
+    return false;
 }

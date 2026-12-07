@@ -10,11 +10,13 @@
     class Vehicle
     {
         public:
+            //constructors
             Vehicle();
-            Vehicle(std::string newRegNum, int newHour, int newMin, int newDay, int newMon, int newYear, int newOccuppied, ParkSpace newSpace);
+            Vehicle(std::string newRegNum);//every other field is parkManager related and is controled from there through setters
             virtual ~Vehicle() = default;
 
-            virtual double getParkingFee() = 0;//pure virutal - implementation in child classes
+            virtual double getParkingFee() const = 0;//pure virutal - implementation in child classes
+            virtual double getHourlyPrice() const = 0;
 
             //getters
             std::string getRegNumber() const;
@@ -25,15 +27,18 @@
             int getEnterYear() const;
             int getMinutesOccuppied() const;
             ParkSpace getTakenSpace() const;
+            bool getIsElectric() const;
 
             //setters
             bool setRegNumber(std::string newRegNum);
             bool setEnterDate(int newHour, int newMin, int newDay, int newMon, int newYear);
             bool setTimeOccuppied(int newOccuppied);
             bool setTakenSpace(ParkSpace newSpace);
+            bool setIsElectric(bool newIsElectric);
 
         private:
             std::string regNumber;
+            bool isElectric;
             int enterHour;
             int enterMinute;
             int enterDay;
@@ -44,4 +49,7 @@
 
     };
 
+    bool isValidTimestamp(int day, int month, int hour, int minute, int year);
+    bool isValidRegistration(const std::string& regNumber);
+    std::ostream& operator<<(std::ostream& output, const Vehicle& v);
     #endif // VEHICLE_H

@@ -8,17 +8,16 @@ class Van : public Vehicle
 {
     public:
         Van();
-        Van(bool newIsElectric, double newLoadLimit, double newCargoCapacity, std::string newRegNum, int newHour, int newMin, int newDay, int newMon, int newYear, int newOccuppied, ParkSpace newSpace);
+        Van(bool newIsElectric, double newLoadLimit, double newCargoCapacity, std::string newRegNum);
         ~Van() override = default;
 
         static const double hourlyPrice;
-        double getParkingFee() override;
+        double getParkingFee() const override;
+        double getHourlyPrice() const override;
 
-        bool getIsElectric() const;
         double getLoadLimit() const;
         double getCargoCapacity() const;
 
-        bool setIsElectric(bool newIsElectric);
         bool setLoadLimit(double newLoadLimit);
         bool setCargoCapacity(double newCargoCapacity);
 

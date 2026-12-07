@@ -1,39 +1,98 @@
 # depslib dependency file v1.0
-1794939850 source:e:\tu\pe\parking\main.cpp
+1796472822 source:e:\tu\pe\parking\main.cpp
 	<iostream>
+	"ParkManager.h"
+	"Car.h"
+	"Van.h"
+	"Motorcycle.h"
 
-1795481147 source:e:\tu\pe\parking\src\parkspace.cpp
+1796397947 source:e:\tu\pe\parking\src\parkspace.cpp
 	"ParkSpace.h"
 
-1795481133 e:\tu\pe\parking\include\parkspace.h
+1796397937 e:\tu\pe\parking\include\parkspace.h
 	<iostream>
 
-1795483245 source:e:\tu\pe\parking\src\vehicle.cpp
+1796473188 source:e:\tu\pe\parking\src\vehicle.cpp
 	"Vehicle.h"
 
-1795483225 e:\tu\pe\parking\include\vehicle.h
+1796472978 e:\tu\pe\parking\include\vehicle.h
 	<string>
 	<regex>
 	"ParkSpace.h"
 
-1795477710 source:e:\tu\pe\parking\src\car.cpp
+1796473160 source:e:\tu\pe\parking\src\car.cpp
 	"Car.h"
 
-1795477697 e:\tu\pe\parking\include\car.h
-	<Vehicle.h>
-
-1795477754 source:e:\tu\pe\parking\src\van.cpp
-	"Van.h"
-
-1795477723 e:\tu\pe\parking\include\van.h
+1796473470 e:\tu\pe\parking\include\car.h
 	"Vehicle.h"
 
-1795482917 source:e:\tu\pe\parking\src\parkmanager.cpp
+1796473084 source:e:\tu\pe\parking\src\van.cpp
+	"Van.h"
+
+1796473013 e:\tu\pe\parking\include\van.h
+	"Vehicle.h"
+
+1796472829 source:e:\tu\pe\parking\src\parkmanager.cpp
 	"ParkManager.h"
 
-1795482940 e:\tu\pe\parking\include\parkmanager.h
+1796460854 e:\tu\pe\parking\include\parkmanager.h
+	<iostream>
+	<fstream>
 	<memory>
 	<vector>
 	"ParkSpace.h"
 	"Vehicle.h"
+
+1796473127 source:e:\tu\pe\parking\src\motorcycle.cpp
+	"Motorcycle.h"
+
+1796473477 e:\tu\pe\parking\include\motorcycle.h
+	"Vehicle.h"
+
+1796472822 source:e:\work-tu- projects\pe\parking\main.cpp
+	<iostream>
+	"ParkManager.h"
+	"Car.h"
+	"Van.h"
+	"Motorcycle.h"
+
+1796460854 e:\work-tu- projects\pe\parking\include\parkmanager.h
+	<iostream>
+	<fstream>
+	<memory>
+	<vector>
+	"ParkSpace.h"
+	"Vehicle.h"
+
+1796397937 e:\work-tu- projects\pe\parking\include\parkspace.h
+	<iostream>
+
+1796673153 e:\work-tu- projects\pe\parking\include\vehicle.h
+	<string>
+	<regex>
+	"ParkSpace.h"
+
+1796673147 e:\work-tu- projects\pe\parking\include\car.h
+	"Vehicle.h"
+
+1796673196 e:\work-tu- projects\pe\parking\include\van.h
+	"Vehicle.h"
+
+1796673221 e:\work-tu- projects\pe\parking\include\motorcycle.h
+	"Vehicle.h"
+
+1796472829 source:e:\work-tu- projects\pe\parking\src\parkmanager.cpp
+	"ParkManager.h"
+
+1796397947 source:e:\work-tu- projects\pe\parking\src\parkspace.cpp
+	"ParkSpace.h"
+
+1796673184 source:e:\work-tu- projects\pe\parking\src\car.cpp
+	"Car.h"
+
+1796673225 source:e:\work-tu- projects\pe\parking\src\motorcycle.cpp
+	"Motorcycle.h"
+
+1796673206 source:e:\work-tu- projects\pe\parking\src\van.cpp
+	"Van.h"
 

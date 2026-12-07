@@ -6,7 +6,7 @@ ParkSpace::ParkSpace()
     number = -1;
 }
 
-ParkSpace::ParkSpace(char newZone, char newNumber)
+ParkSpace::ParkSpace(char newZone, int newNumber)
 {
     if(newZone >= 'A' && newZone <= 'Z') zone = newZone;
     else zone = '#';
@@ -39,11 +39,12 @@ bool ParkSpace::setNumber(int newNumber)
     if(newNumber >= 0 && newNumber <= 9)
     {
         number = newNumber;
+        return true;
     }
     return false;
 }
 
-void ParkSpace::printSpace()
+void ParkSpace::printSpace() const
 {
     std::cout << zone << number;
 }

@@ -1,24 +1,25 @@
 #ifndef CAR_H
 #define CAR_H
 
-#include <Vehicle.h>
+#include "Vehicle.h"
 
 
 class Car : public Vehicle
 {
     public:
         Car();
-        Car(bool newIsElectric, int newNumberOfDoors, bool newHasTrailer, std::string newRegNum, int newHour, int newMin, int newDay, int newMon, int newYear, int newOccuppied, ParkSpace newSpace);
+        Car(bool newIsElectric, int newNumberOfDoors, bool newHasTrailer, std::string newRegNum);
         ~Car() override = default;
 
         static const double hourlyPrice;
-        double getParkingFee() override;
+        double getParkingFee() const override;
+        double getHourlyPrice() const override;
 
-        bool getIsElectric() const;
+        //getter
         int getNumberOfDoors() const;
         bool getHasTrailer() const;
 
-        bool setIsElectric(bool newIsElectric);
+        //setter
         bool setNumberOfDoors(int newNumberOfDoors);
         bool setHasTrailer(bool newHasTrailer);
     private:

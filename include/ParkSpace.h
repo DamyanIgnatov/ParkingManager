@@ -7,7 +7,7 @@ class ParkSpace
 {
     public:
         ParkSpace();
-        ParkSpace(char newZone, char newNumber);
+        ParkSpace(char newZone, int newNumber);
 
         char getZone() const;
         int getNumber() const;
@@ -15,7 +15,7 @@ class ParkSpace
         bool setZone(char newZone);
         bool setNumber(int newNumber);
 
-        void printSpace();
+        void printSpace() const;
 
         bool operator==(const ParkSpace& other) const;
         bool operator!=(const ParkSpace& other) const;
