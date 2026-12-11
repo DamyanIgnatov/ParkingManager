@@ -22,7 +22,7 @@ double Car::getHourlyPrice() const
 {
     double updatedPrice = hourlyPrice;
     if(getIsElectric() == true) updatedPrice -= 0.5;//electric cars have a discout of 0.5/hour (total 2.0/hour)
-    if(getIsElectric() == true) updatedPrice += 1.5;//cars with trailer pay an additional 1.5 an hour (total 4.0/hour)
+    if(hasTrailer == true) updatedPrice += 1.5;//cars with trailer pay an additional 1.5 an hour (total 4.0/hour)
     return updatedPrice;
 }
 double Car::getParkingFee() const
