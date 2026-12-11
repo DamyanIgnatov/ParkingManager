@@ -22,7 +22,6 @@ class Van : public Vehicle
         bool setCargoCapacity(double newCargoCapacity);
 
     private:
-        bool isElectric;
         double loadLimit;//load limit in kg
         double cargoCapacity;//cargo area volume in m^3
 

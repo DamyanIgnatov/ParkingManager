@@ -12,7 +12,7 @@
         public:
             //constructors
             Vehicle();
-            Vehicle(std::string newRegNum);//every other field is parkManager related and is controled from there through setters
+            Vehicle(std::string newRegNum, bool newIsElectric);//every other field is parkManager related and is controled from there through setters
             virtual ~Vehicle() = default;
 
             virtual double getParkingFee() const = 0;//pure virutal - implementation in child classes
@@ -39,6 +39,8 @@
         private:
             std::string regNumber;
             bool isElectric;
+
+            //fields managed by parkingManager
             int enterHour;
             int enterMinute;
             int enterDay;

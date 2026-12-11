@@ -71,3 +71,7 @@ Testing/
 receipts.txt
 parkingHistory.txt
 revenue.txt
+
+# Code:blocks specific
+*.depend
+*.layout

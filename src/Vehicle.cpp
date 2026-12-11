@@ -47,10 +47,11 @@ Vehicle::Vehicle() :
     takenSpace()
 {}
 
-Vehicle::Vehicle(std::string newRegNum) : enterHour(-1), enterMinute(-1), enterDay(-1), enterMonth(-1), enterYear(-1),minutesOccuppied(0), takenSpace()
+Vehicle::Vehicle(std::string newRegNum, bool newIsElectric) : enterHour(-1), enterMinute(-1), enterDay(-1), enterMonth(-1), enterYear(-1),minutesOccuppied(0), takenSpace()
 {
     if(isValidRegistration(newRegNum)) regNumber = newRegNum;
     else regNumber = "";
+    isElectric = newIsElectric;
 }
 
 //getters
@@ -127,5 +128,10 @@ bool Vehicle::setTimeOccuppied(int newOccuppied)
 bool Vehicle::setTakenSpace(ParkSpace newSpace)
 {
     takenSpace = newSpace;
+    return true;
+}
+bool Vehicle::setIsElectric(bool newIsElectric)
+{
+    isElectric = newIsElectric;
     return true;
 }

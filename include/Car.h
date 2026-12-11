@@ -24,7 +24,6 @@ class Car : public Vehicle
         bool setHasTrailer(bool newHasTrailer);
     private:
         int numberOfDoors;
-        bool isElectric;
         bool hasTrailer;
 
 };

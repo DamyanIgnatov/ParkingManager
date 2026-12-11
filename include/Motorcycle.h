@@ -24,7 +24,6 @@ class Motorcycle : public Vehicle
         bool setEngineCapacity(int newEngineCapacity);
 
     private:
-        bool isElectric;
         int engineCapacity;//engine capacity in cc (cubic cm)
 };
 

@@ -57,7 +57,7 @@ int main()
 
     //leaving vehicles
     pm.leaveSpace("BT8171PK",9,30,15,12,2026);//left after 2 hours, big motorcycle per hour: 2 -> revenue: 4
-    pm.leaveSpace("A8734MA", 9,45,15,12,2026);//left after 3 days 42 min, electric heavy van per hour: 4.50 -> revenue 322.65 + 4 = 326.65
+    pm.leaveSpace("A8734MA", 9,45,15,12,2026);
     pm.leaveSpace("B4321KT", 12,30,15,12,2026);
 
     pm.printOccupancy();

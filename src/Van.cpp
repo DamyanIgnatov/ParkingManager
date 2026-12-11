@@ -8,12 +8,11 @@ static bool isHeavyDuty(double loadLimit, double cargoCapacity)
 }
 
 //constructors
-Van::Van() : Vehicle(), isElectric(0), loadLimit(0.0), cargoCapacity(0.0)
+Van::Van() : Vehicle(), loadLimit(0.0), cargoCapacity(0.0)
 {}
 
-Van::Van(bool newIsElectric, double newLoadLimit, double newCargoCapacity, std::string newRegNum):Vehicle(newRegNum)
+Van::Van(bool newIsElectric, double newLoadLimit, double newCargoCapacity, std::string newRegNum):Vehicle(newRegNum, newIsElectric)
 {
-    isElectric = newIsElectric;
     if(newLoadLimit > 0.0) loadLimit = newLoadLimit;
     else loadLimit = 0.0;
     if(newCargoCapacity > 0.0) cargoCapacity = newCargoCapacity;
@@ -32,7 +31,7 @@ double Van::getHourlyPrice() const
     */
 
     double updatedFee = hourlyPrice;
-    if(isElectric) updatedFee -= 0.5;
+    if(getIsElectric()) updatedFee -= 0.5;
     if(isHeavyDuty(loadLimit,cargoCapacity)) updatedFee += 1.5;
     return updatedFee;
 }
